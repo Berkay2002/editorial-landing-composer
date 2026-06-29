@@ -1,0 +1,20 @@
+{
+  "name": "berkay2002-editorial-landing-composer",
+  "interface": {
+    "displayName": "Berkay2002 Editorial Plugins"
+  },
+  "plugins": [
+    {
+      "name": "editorial-landing-composer",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
