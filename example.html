@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northstar Studio - Design-system-native landing pages</title>
+  <meta name="description" content="Northstar turns rough product briefs into shippable interface prototypes, contextual image prompts, generated campaign imagery, and evaluation-ready launch pages." />
+  <style>
+:root {
+  --bg: #f8fafd;
+  --surface: #ffffff;
+  --surface-warm: #e8f0fe;
+  --fg: #202124;
+  --fg-2: #3c4043;
+  --muted: #5f6368;
+  --meta: #1a73e8;
+  --border: #dadce0;
+  --border-soft: #edf0f2;
+  --accent: #1a73e8;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #188038;
+  --warn: #f9ab00;
+  --danger: #d93025;
+  --font-display: "Google Sans", Roboto, Arial, sans-serif;
+  --font-body: Roboto, Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 48px;
+  --text-4xl: 64px;
+  --leading-body: 1.5;
+  --leading-tight: 1.12;
+  --tracking-display: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 68px;
+  --section-y-phone: 48px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 3px 8px rgba(60, 64, 67, 0.18);
+  --focus-ring: 0 0 0 4px rgba(26, 115, 232, 0.24);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+  --container-gutter-desktop: 36px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.52;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.page { position: relative; z-index: 2; }
+.container { width: min(1180px, calc(100vw - 48px)); margin: 0 auto; }
+.topbar {
+  height: 38px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font: 11px/1 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg), transparent 6%);
+  backdrop-filter: blur(14px);
+  transition: transform var(--motion-base, 220ms) var(--ease-standard, ease);
+}
+.nav.is-hidden { transform: translateY(-100%); }
+.nav-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--font-display);
+}
+.nav-links { display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--muted); }
+.nav-links sup { color: var(--accent); margin-left: 3px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 12px 18px;
+  font-weight: 750;
+  font-size: 14px;
+  transition: transform var(--motion-fast, 150ms) var(--ease-standard, ease), background var(--motion-fast, 150ms) var(--ease-standard, ease), color var(--motion-fast, 150ms) var(--ease-standard, ease);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--accent); color: var(--accent-on); border-color: var(--accent); }
+.hero {
+  min-height: calc(100vh - 110px);
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(36px, 7vw, 92px);
+  align-items: center;
+  padding: clamp(64px, 8vw, 110px) 0;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font: 700 11px/1 var(--font-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+h1, h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+h1 { font-size: clamp(54px, 8.2vw, 112px); max-width: 780px; }
+h2 { font-size: clamp(42px, 6vw, 78px); max-width: 920px; }
+em { font-family: var(--font-display); font-style: italic; font-weight: 500; letter-spacing: -0.02em; }
+.dot { color: var(--accent); }
+.lead {
+  max-width: 660px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: clamp(18px, 2vw, 23px);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.stats { display: flex; gap: 22px; margin-top: 42px; flex-wrap: wrap; }
+.stat {
+  min-width: 112px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.stat strong { display: block; font: 800 32px/1 var(--font-display); }
+.stat span { color: var(--muted); font-size: 13px; }
+.plate {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  min-height: 460px;
+  overflow: hidden;
+}
+.plate img { width: 100%; height: 100%; object-fit: cover; }
+.plate::before,
+.plate::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: var(--fg);
+  opacity: 0.38;
+}
+.plate::before { top: 18px; left: 18px; border-top: 1px solid; border-left: 1px solid; }
+.plate::after { right: 18px; bottom: 18px; border-right: 1px solid; border-bottom: 1px solid; }
+.command {
+  margin-top: 20px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: 12px/1 var(--font-mono);
+  color: var(--muted);
+  background: color-mix(in oklab, var(--surface), transparent 18%);
+}
+.command button { border: 0; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+.section { padding: clamp(76px, 9vw, 132px) 0; border-top: 1px solid var(--border); }
+.rule {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  color: var(--muted);
+  font: 12px/1 var(--font-mono);
+  margin-bottom: 38px;
+}
+.rule b { color: var(--accent); font-family: Georgia, serif; font-style: italic; }
+.section-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+.section-copy p { color: var(--muted); font-size: 18px; max-width: 680px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.section-stack {
+  display: grid;
+  gap: 18px;
+}
+.section-stack > .plate {
+  min-height: 320px;
+}
+.card {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface), var(--bg) 20%);
+  padding: 24px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--motion-fast, 150ms) var(--ease-standard, ease), border-color var(--motion-fast, 150ms) var(--ease-standard, ease);
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--border); margin-bottom: 6px; }
+.card small { color: var(--accent); font: 700 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; }
+.card h3 { margin: 0; font: 800 24px/1.05 var(--font-display); letter-spacing: -0.02em; }
+.card p { margin: 0; color: var(--muted); }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 0; }
+.filter {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  padding: 9px 14px;
+  color: var(--fg);
+  cursor: pointer;
+}
+.filter[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--motion-base, 220ms) var(--ease-standard, ease), transform var(--motion-base, 220ms) var(--ease-standard, ease); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 58px 0 34px;
+}
+.footer-grid { display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: 28px; }
+.footer h4 { margin: 0 0 14px; font: 800 13px/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; }
+.footer a { display: block; color: var(--muted); margin: 9px 0; font-size: 14px; }
+.mega {
+  margin-top: 56px;
+  font: 900 clamp(64px, 14vw, 180px)/0.85 var(--font-display);
+  letter-spacing: -0.06em;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hero, .section-grid { grid-template-columns: 1fr; }
+  .plate { min-height: 360px; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .container { width: min(100vw - 32px, 1180px); }
+  .hero { padding-top: 44px; }
+  .cards { grid-template-columns: 1fr; }
+  .rule { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">Filed under Design-system-native landing pages / Material</div>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">N</span><span>Northstar Studio</span></a>
+    <nav class="nav-links" aria-label="Primary"><a href="#work">Work<sup>02</sup></a><a href="#labs">Labs<sup>05</sup></a><a href="#method">Method</a><a href="#cta">Contact</a></nav>
+    <a class="btn primary" href="#cta">Start a brief</a>
+  </div>
+</header>
+    <main id="top" class="container hero">
+  <div data-reveal>
+    <div class="eyebrow">Material-backed editorial systems</div>
+    <h1>Make product ideas feel <em>designed</em> before they feel <em>built</em><span class="dot">.</span></h1>
+    <p class="lead">A modular landing-page composer that reads the selected Open Design package, compiles contextual image prompts from DESIGN.md and tokens.css, and emits one inspectable HTML artifact.</p>
+    <div class="actions">
+      <a class="btn primary" href="#cta">Start a brief</a>
+      <a class="btn" href="#method">See method</a>
+    </div>
+    <div class="command"><span>npx tsx scripts/fetch-design-system.ts material --cache-dir=/tmp/open-design-design-systems</span><button type="button" data-copy="npx tsx scripts/fetch-design-system.ts material --cache-dir=/tmp/open-design-design-systems">copy</button></div>
+    <div class="stats"><div class="stat"><strong>16</strong><span>image slots / contextual</span></div><div class="stat"><strong>08</strong><span>sections / editorial</span></div><div class="stat"><strong>03</strong><span>modes / generate / placeholder / BYO</span></div></div>
+  </div>
+  <figure class="plate" data-reveal><img src="./assets/hero.svg" alt="Northstar Studio editorial hero plate" /></figure>
+</main>
+    <section id="about" class="section">
+  <div class="container">
+    <div class="rule"><b>I.</b><span>Premise / DESIGN.md driven / No baked assets</span><span>001 / 008</span></div>
+    <div class="section-grid">
+      <div class="section-copy" data-reveal>
+        <div class="eyebrow">Premise</div>
+        <h2>A landing page as a <em>printed system</em><span class="dot">.</span></h2>
+        <p>The core keeps structure stable while Open Design design-system packages own color, component posture, texture, imagery, and motion. The result can shift from Material to Apple without rewriting the generator.</p>
+        
+        
+      </div>
+      <div><figure class="plate" data-reveal><img src="./assets/about.svg" alt="Premise editorial plate" /></figure></div>
+    </div>
+  </div>
+</section>
+<section id="capabilities" class="section">
+  <div class="container">
+    <div class="rule"><b>II.</b><span>Capabilities</span><span>002 / 008</span></div>
+    <div class="section-grid">
+      <div class="section-copy" data-reveal>
+        <div class="eyebrow">Capabilities</div>
+        <h2>Image direction that follows <em>the system</em><span class="dot">.</span></h2>
+        <p>Every prompt is built from the selected Open Design design system, brand variables, slot purpose, and negative constraints.</p>
+        
+        <div class="filters" aria-label="Capabilities filters">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="Prompting" aria-pressed="false">Prompting</button><button class="filter" type="button" data-filter="Assets" aria-pressed="false">Assets</button><button class="filter" type="button" data-filter="Composer" aria-pressed="false">Composer</button><button class="filter" type="button" data-filter="Validation" aria-pressed="false">Validation</button>
+  </div>
+      </div>
+      <div><div class="section-stack"><figure class="plate" data-reveal><img src="./assets/capabilities.svg" alt="Capabilities editorial plate" /></figure><div class="cards">
+    <article class="card tile" data-category="Prompting" data-reveal>
+        
+        <small>Prompting</small>
+        <h3>System DNA</h3>
+        <p>Visual nouns, materials, texture, and palette come from the selected package's DESIGN.md, tokens.css, and components.manifest.json.</p>
+        
+      </article><article class="card tile" data-category="Assets" data-reveal>
+        
+        <small>Assets</small>
+        <h3>16 image slots</h3>
+        <p>Hero, about, capabilities, method, labs, work, proof, and CTA each get distinct composition intent.</p>
+        
+      </article><article class="card tile" data-category="Composer" data-reveal>
+        
+        <small>Composer</small>
+        <h3>HTML output</h3>
+        <p>A single self-contained artifact with relative image assets and scroll reveal.</p>
+        
+      </article><article class="card tile" data-category="Validation" data-reveal>
+        
+        <small>Validation</small>
+        <h3>Critique gate</h3>
+        <p>Checklist and five-axis critique catch generic copy, missing assets, and brand drift.</p>
+        
+      </article>
+  </div></div></div>
+    </div>
+  </div>
+</section>
+<section id="labs" class="section">
+  <div class="container">
+    <div class="rule"><b>III.</b><span>Labs</span><span>003 / 008</span></div>
+    <div class="section-grid">
+      <div class="section-copy" data-reveal>
+        <div class="eyebrow">Labs</div>
+        <h2>Five plates, five <em>experiments</em><span class="dot">.</span></h2>
+        <p>Filterable cards demonstrate the page grammar without exposing design controls as product UI.</p>
+        
+        <div class="filters" aria-label="Labs filters">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="Prompting" aria-pressed="false">Prompting</button><button class="filter" type="button" data-filter="Generation" aria-pressed="false">Generation</button><button class="filter" type="button" data-filter="Fallback" aria-pressed="false">Fallback</button><button class="filter" type="button" data-filter="Systems" aria-pressed="false">Systems</button><button class="filter" type="button" data-filter="Delivery" aria-pressed="false">Delivery</button>
+  </div>
+      </div>
+      <div><div class="cards">
+    <article class="card tile" data-category="Prompting" data-reveal>
+        <img src="./assets/lab-1.svg" alt="" loading="lazy" />
+        <small>Prompting</small>
+        <h3>Slot compiler</h3>
+        <p>Writes one auditable prompt text file per manifest slot.</p>
+        
+      </article><article class="card tile" data-category="Generation" data-reveal>
+        <img src="./assets/lab-2.svg" alt="" loading="lazy" />
+        <small>Generation</small>
+        <h3>Media dispatcher</h3>
+        <p>Uses Open Design media generation and waits for async tasks.</p>
+        
+      </article><article class="card tile" data-category="Fallback" data-reveal>
+        <img src="./assets/lab-3.svg" alt="" loading="lazy" />
+        <small>Fallback</small>
+        <h3>Scoped fetch</h3>
+        <p>Fetches only design-systems/&lt;id&gt; from Open Design when a local package is missing.</p>
+        
+      </article><article class="card tile" data-category="Systems" data-reveal>
+        <img src="./assets/lab-4.svg" alt="" loading="lazy" />
+        <small>Systems</small>
+        <h3>Design switch</h3>
+        <p>Change the design-system id or path to change the full art direction without changing core scripts.</p>
+        
+      </article><article class="card tile" data-category="Delivery" data-reveal>
+        <img src="./assets/lab-5.svg" alt="" loading="lazy" />
+        <small>Delivery</small>
+        <h3>Standalone HTML</h3>
+        <p>Ships one artifact with CSS and JS inlined.</p>
+        
+      </article>
+  </div></div>
+    </div>
+  </div>
+</section>
+<section id="method" class="section">
+  <div class="container">
+    <div class="rule"><b>IV.</b><span>Method</span><span>004 / 008</span></div>
+    <div class="section-grid">
+      <div class="section-copy" data-reveal>
+        <div class="eyebrow">Method</div>
+        <h2>A fixed grammar with <em>open taste</em><span class="dot">.</span></h2>
+        <p>Gather brief, select design system, compile prompts, generate assets, compose, check, critique.</p>
+        
+        <div class="filters" aria-label="Method filters">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="01" aria-pressed="false">01</button><button class="filter" type="button" data-filter="02" aria-pressed="false">02</button><button class="filter" type="button" data-filter="03" aria-pressed="false">03</button><button class="filter" type="button" data-filter="04" aria-pressed="false">04</button>
+  </div>
+      </div>
+      <div><div class="cards">
+    <article class="card tile" data-category="01" data-reveal>
+        <img src="./assets/method-1.svg" alt="" loading="lazy" />
+        <small>01</small>
+        <h3>Brief</h3>
+        <p>Map brand, audience, proof, and section copy.</p>
+        
+      </article><article class="card tile" data-category="02" data-reveal>
+        <img src="./assets/method-2.svg" alt="" loading="lazy" />
+        <small>02</small>
+        <h3>Adapt</h3>
+        <p>Bind selected design-system tokens and image DNA.</p>
+        
+      </article><article class="card tile" data-category="03" data-reveal>
+        <img src="./assets/method-3.svg" alt="" loading="lazy" />
+        <small>03</small>
+        <h3>Generate</h3>
+        <p>Create contextual plates through the media dispatcher.</p>
+        
+      </article><article class="card tile" data-category="04" data-reveal>
+        <img src="./assets/method-4.svg" alt="" loading="lazy" />
+        <small>04</small>
+        <h3>Compose</h3>
+        <p>Emit a responsive, interactive HTML artifact.</p>
+        
+      </article>
+  </div></div>
+    </div>
+  </div>
+</section>
+<section id="work" class="section">
+  <div class="container">
+    <div class="rule"><b>V.</b><span>Work</span><span>005 / 008</span></div>
+    <div class="section-grid">
+      <div class="section-copy" data-reveal>
+        <div class="eyebrow">Work</div>
+        <h2>Generated imagery, not <em>fixture art</em><span class="dot">.</span></h2>
+        <p>The current Open Design page can remain an example fixture. New projects should generate new contextual plates from the active design system.</p>
+        
+        
+      </div>
+      <div><div class="cards">
+    <article class="card tile" data-category="Case" data-reveal>
+        <img src="./assets/work-1.svg" alt="" loading="lazy" />
+        <small>Case</small>
+        <h3>Material</h3>
+        <p>Layered surfaces, dynamic theming, clean product hierarchy, and concise motion.</p>
+        
+      </article><article class="card tile" data-category="Case" data-reveal>
+        <img src="./assets/work-2.svg" alt="" loading="lazy" />
+        <small>Case</small>
+        <h3>Apple</h3>
+        <p>High-restraint surfaces, premium product focus, and tight component polish.</p>
+        
+      </article>
+  </div></div>
+    </div>
+  </div>
+</section>
+<section id="proof" class="section">
+  <div class="container">
+    <div class="rule"><b>VI.</b><span>Proof / prompts.json / 16 prompt files</span><span>006 / 008</span></div>
+    <div class="section-grid">
+      <div class="section-copy" data-reveal>
+        <div class="eyebrow">Proof</div>
+        <h2>Every image has an <em>audit trail</em><span class="dot">.</span></h2>
+        <p>The compiled prompt bundle records design-system package metadata, source input path, dimensions, and final prompt text for each slot.</p>
+        
+        
+      </div>
+      <div><figure class="plate" data-reveal><img src="./assets/testimonial.svg" alt="Proof editorial plate" /></figure></div>
+    </div>
+  </div>
+</section>
+    <section id="cta" class="section">
+  <div class="container section-grid">
+    <div data-reveal>
+      <div class="eyebrow">Start</div>
+      <h2>Bring your own <em>system</em><span class="dot">.</span></h2>
+      <p class="lead">Choose a design-system package, write the brief, and let the same composer create a new editorial landing surface.</p>
+      <div class="actions"><a class="btn primary" href="mailto:studio@example.com" target="_blank" rel="noreferrer noopener">Create inputs</a></div>
+    </div>
+    <figure class="plate" data-reveal><img src="./assets/cta.svg" alt="Northstar Studio closing editorial plate" /></figure>
+  </div>
+</section>
+    <footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Northstar Studio</h4>
+        <p>Northstar turns rough product briefs into shippable interface prototypes, contextual image prompts, generated campaign imagery, and evaluation-ready launch pages.</p>
+      </div>
+      <div><h4>System</h4><a href="#capabilities">Design systems</a><a href="#labs">Manifest</a></div><div><h4>Workflows</h4><a href="#method">Generate</a><a href="#method">Compose</a></div><div><h4>Checks</h4><a href="#proof">Checklist</a><a href="#proof">Critique</a></div><div><h4>Contact</h4><a href="mailto:studio@example.com" target="_blank" rel="noreferrer noopener">Email</a></div>
+    </div>
+    <div class="mega">Editorial <em>systems</em><span class="dot">.</span></div>
+  </div>
+</footer>
+  </div>
+  <script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveal = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveal.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveal.forEach((el) => io.observe(el));
+  }
+
+  const nav = document.querySelector('.nav');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav?.classList.toggle('is-hidden', y > 180 && y > lastY);
+    lastY = y;
+  }, { passive: true });
+
+  document.querySelectorAll('[data-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.getAttribute('data-filter') || 'all';
+      document.querySelectorAll('[data-filter]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelectorAll('[data-category]').forEach((card) => {
+        const category = card.getAttribute('data-category') || '';
+        card.toggleAttribute('hidden', filter !== 'all' && category !== filter);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const text = button.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'copied';
+      } catch {
+        button.textContent = 'copy failed';
+      }
+      window.setTimeout(() => { button.textContent = 'copy'; }, 1400);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://open-design.dev/schemas/editorial-landing-inputs.v1.json",
+  "design_system": {
+    "id": "material"
+  },
+  "brand": {
+    "name": "Northstar Studio",
+    "mark": "N",
+    "tagline": "Design-system-native landing pages",
+    "description": "Northstar turns rough product briefs into shippable interface prototypes, contextual image prompts, generated campaign imagery, and evaluation-ready launch pages.",
+    "location": "Stockholm / Remote",
+    "coordinates": "59.3293 N / 18.0686 E",
+    "primary_url": "https://example.com",
+    "contact_email": "studio@example.com"
+  },
+  "nav": [
+    { "label": "Work", "href": "#work", "count": "02" },
+    { "label": "Labs", "href": "#labs", "count": "05" },
+    { "label": "Method", "href": "#method" },
+    { "label": "Contact", "href": "#cta" }
+  ],
+  "hero": {
+    "label": "Material-backed editorial systems",
+    "headline": [
+      { "text": "Make product ideas feel " },
+      { "text": "designed", "em": true },
+      { "text": " before they feel " },
+      { "text": "built", "em": true },
+      { "text": ".", "dot": true }
+    ],
+    "lead": "A modular landing-page composer that reads the selected Open Design package, compiles contextual image prompts from DESIGN.md and tokens.css, and emits one inspectable HTML artifact.",
+    "primary": { "label": "Start a brief", "href": "#cta" },
+    "secondary": { "label": "See method", "href": "#method" },
+    "stats": [
+      { "value": "16", "label": "image slots", "sub": "contextual" },
+      { "value": "08", "label": "sections", "sub": "editorial" },
+      { "value": "03", "label": "modes", "sub": "generate / placeholder / BYO" }
+    ],
+    "command": "npx tsx scripts/fetch-design-system.ts material --cache-dir=/tmp/open-design-design-systems"
+  },
+  "sections": [
+    {
+      "id": "about",
+      "roman": "I.",
+      "label": "Premise",
+      "headline": [
+        { "text": "A landing page as a " },
+        { "text": "printed system", "em": true },
+        { "text": ".", "dot": true }
+      ],
+      "body": "The core keeps structure stable while Open Design design-system packages own color, component posture, texture, imagery, and motion. The result can shift from Material to Apple without rewriting the generator.",
+      "meta": ["DESIGN.md driven", "No baked assets"]
+    },
+    {
+      "id": "capabilities",
+      "roman": "II.",
+      "label": "Capabilities",
+      "headline": [
+        { "text": "Image direction that follows " },
+        { "text": "the system", "em": true },
+        { "text": ".", "dot": true }
+      ],
+      "body": "Every prompt is built from the selected Open Design design system, brand variables, slot purpose, and negative constraints.",
+      "cards": [
+        { "eyebrow": "Prompting", "title": "System DNA", "body": "Visual nouns, materials, texture, and palette come from the selected package's DESIGN.md, tokens.css, and components.manifest.json." },
+        { "eyebrow": "Assets", "title": "16 image slots", "body": "Hero, about, capabilities, method, labs, work, proof, and CTA each get distinct composition intent." },
+        { "eyebrow": "Composer", "title": "HTML output", "body": "A single self-contained artifact with relative image assets and scroll reveal." },
+        { "eyebrow": "Validation", "title": "Critique gate", "body": "Checklist and five-axis critique catch generic copy, missing assets, and brand drift." }
+      ]
+    },
+    {
+      "id": "labs",
+      "roman": "III.",
+      "label": "Labs",
+      "headline": [
+        { "text": "Five plates, five " },
+        { "text": "experiments", "em": true },
+        { "text": ".", "dot": true }
+      ],
+      "body": "Filterable cards demonstrate the page grammar without exposing design controls as product UI.",
+      "cards": [
+        { "eyebrow": "Prompting", "title": "Slot compiler", "body": "Writes one auditable prompt text file per manifest slot." },
+        { "eyebrow": "Generation", "title": "Media dispatcher", "body": "Uses Open Design media generation and waits for async tasks." },
+        { "eyebrow": "Fallback", "title": "Scoped fetch", "body": "Fetches only design-systems/<id> from Open Design when a local package is missing." },
+        { "eyebrow": "Systems", "title": "Design switch", "body": "Change the design-system id or path to change the full art direction without changing core scripts." },
+        { "eyebrow": "Delivery", "title": "Standalone HTML", "body": "Ships one artifact with CSS and JS inlined." }
+      ]
+    },
+    {
+      "id": "method",
+      "roman": "IV.",
+      "label": "Method",
+      "headline": [
+        { "text": "A fixed grammar with " },
+        { "text": "open taste", "em": true },
+        { "text": ".", "dot": true }
+      ],
+      "body": "Gather brief, select design system, compile prompts, generate assets, compose, check, critique.",
+      "cards": [
+        { "eyebrow": "01", "title": "Brief", "body": "Map brand, audience, proof, and section copy." },
+        { "eyebrow": "02", "title": "Adapt", "body": "Bind selected design-system tokens and image DNA." },
+        { "eyebrow": "03", "title": "Generate", "body": "Create contextual plates through the media dispatcher." },
+        { "eyebrow": "04", "title": "Compose", "body": "Emit a responsive, interactive HTML artifact." }
+      ]
+    },
+    {
+      "id": "work",
+      "roman": "V.",
+      "label": "Work",
+      "headline": [
+        { "text": "Generated imagery, not " },
+        { "text": "fixture art", "em": true },
+        { "text": ".", "dot": true }
+      ],
+      "body": "The current Open Design page can remain an example fixture. New projects should generate new contextual plates from the active design system.",
+      "cards": [
+        { "eyebrow": "Case", "title": "Material", "body": "Layered surfaces, dynamic theming, clean product hierarchy, and concise motion." },
+        { "eyebrow": "Case", "title": "Apple", "body": "High-restraint surfaces, premium product focus, and tight component polish." }
+      ]
+    },
+    {
+      "id": "proof",
+      "roman": "VI.",
+      "label": "Proof",
+      "headline": [
+        { "text": "Every image has an " },
+        { "text": "audit trail", "em": true },
+        { "text": ".", "dot": true }
+      ],
+      "body": "The compiled prompt bundle records design-system package metadata, source input path, dimensions, and final prompt text for each slot.",
+      "meta": ["prompts.json", "16 prompt files"]
+    }
+  ],
+  "cta": {
+    "label": "Start",
+    "headline": [
+      { "text": "Bring your own " },
+      { "text": "system", "em": true },
+      { "text": ".", "dot": true }
+    ],
+    "lead": "Choose a design-system package, write the brief, and let the same composer create a new editorial landing surface.",
+    "primary": { "label": "Create inputs", "href": "mailto:studio@example.com" }
+  },
+  "footer": {
+    "columns": [
+      { "title": "System", "links": [{ "label": "Design systems", "href": "#capabilities" }, { "label": "Manifest", "href": "#labs" }] },
+      { "title": "Workflows", "links": [{ "label": "Generate", "href": "#method" }, { "label": "Compose", "href": "#method" }] },
+      { "title": "Checks", "links": [{ "label": "Checklist", "href": "#proof" }, { "label": "Critique", "href": "#proof" }] },
+      { "title": "Contact", "links": [{ "label": "Email", "href": "mailto:studio@example.com" }] }
+    ],
+    "mega": [
+      { "text": "Editorial " },
+      { "text": "systems", "em": true },
+      { "text": ".", "dot": true }
+    ]
+  },
+  "imagery": {
+    "strategy": "placeholder",
+    "assets_path": "./assets",
+    "provider_model": "gpt-image-2"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "editorial-landing-composer",
+  "version": "0.1.0",
+  "description": "Build design-system-driven editorial landing pages from a brand brief, Open Design design-system packages, contextual image generation prompts, and a self-contained HTML composer.",
+  "author": {
+    "name": "Berkay Orhan",
+    "url": "https://github.com/Berkay2002"
+  },
+  "homepage": "https://github.com/Berkay2002/editorial-landing-composer",
+  "repository": "https://github.com/Berkay2002/editorial-landing-composer",
+  "license": "MIT",
+  "keywords": [
+    "landing-page",
+    "editorial-design",
+    "design-systems",
+    "image-generation",
+    "open-design"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Editorial Landing Composer",
+    "shortDescription": "Generate editorial landing pages from Open Design systems.",
+    "longDescription": "Creates high-fidelity single-page editorial marketing sites from typed brand inputs and existing Open Design design-system packages. The bundled skill resolves DESIGN.md, tokens.css, components.html, and components.manifest.json from local files or a scoped GitHub cache, compiles contextual GPT Image prompts for 16 art slots, generates or placeholders assets, then composes a self-contained HTML page.",
+    "developerName": "Berkay Orhan",
+    "category": "Design",
+    "capabilities": [
+      "Write",
+      "Generate images",
+      "Prototype"
+    ],
+    "defaultPrompt": [
+      "Create an editorial landing page from this brand brief.",
+      "Generate contextual image prompts for this design system.",
+      "Use the Material design system for a launch page."
+    ],
+    "websiteURL": "https://github.com/Berkay2002/editorial-landing-composer",
+    "brandColor": "#111111"
+  }
+}

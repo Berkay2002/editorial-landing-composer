@@ -1,0 +1,182 @@
+{
+  "$schema": "https://open-design.dev/schemas/editorial-image-manifest.v1.json",
+  "skill": "editorial-landing-composer",
+  "slots": [
+    {
+      "id": "hero",
+      "file": "hero.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": "1:1",
+      "purpose": "first-viewport editorial hero plate",
+      "recipe": "Leave one quiet area for live HTML headline and CTA. Put the strongest contextual brand metaphor opposite it. Include composition marks that match the design system, but do not render final UI text inside the image.",
+      "required": true,
+      "rekey_on_brand_change": true
+    },
+    {
+      "id": "about",
+      "file": "about.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": "1:1",
+      "purpose": "manifesto or origin plate",
+      "recipe": "Represent the brand premise as one calm editorial object study with generous negative space and one annotation cluster.",
+      "required": true,
+      "rekey_on_brand_change": true
+    },
+    {
+      "id": "capabilities",
+      "file": "capabilities.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": "1:1",
+      "purpose": "capability matrix plate",
+      "recipe": "Show four related capability metaphors arranged as a deliberate grid or still life. Keep one focal object dominant.",
+      "required": true,
+      "rekey_on_brand_change": true
+    },
+    {
+      "id": "method-1",
+      "file": "method-1.png",
+      "width": 816,
+      "height": 816,
+      "ratio": "1:1",
+      "purpose": "method step one",
+      "recipe": "A single object metaphor for discovery, detection, or research. Label-free if possible; use abstract numerals or marks only.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "method-2",
+      "file": "method-2.png",
+      "width": 816,
+      "height": 816,
+      "ratio": "1:1",
+      "purpose": "method step two",
+      "recipe": "A single object metaphor for synthesis, mapping, or shaping. Keep same material and light language as method-1.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "method-3",
+      "file": "method-3.png",
+      "width": 816,
+      "height": 816,
+      "ratio": "1:1",
+      "purpose": "method step three",
+      "recipe": "A single object metaphor for design direction, craft, or judgment. One accent detail maximum.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "method-4",
+      "file": "method-4.png",
+      "width": 816,
+      "height": 816,
+      "ratio": "1:1",
+      "purpose": "method step four",
+      "recipe": "A single object metaphor for shipping, publishing, or handoff. It should feel like a conclusion to the sequence.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "lab-1",
+      "file": "lab-1.png",
+      "width": 768,
+      "height": 1024,
+      "ratio": "3:4",
+      "purpose": "experiment card one",
+      "recipe": "Portrait experiment plate. One clear subject, cropped with confidence, suitable for a card grid.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "lab-2",
+      "file": "lab-2.png",
+      "width": 768,
+      "height": 1024,
+      "ratio": "3:4",
+      "purpose": "experiment card two",
+      "recipe": "Portrait experiment plate with a different subject class from lab-1 while preserving the same design-system language.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "lab-3",
+      "file": "lab-3.png",
+      "width": 768,
+      "height": 1024,
+      "ratio": "3:4",
+      "purpose": "experiment card three",
+      "recipe": "Portrait experiment plate centered on language, tooling, or craft infrastructure.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "lab-4",
+      "file": "lab-4.png",
+      "width": 768,
+      "height": 1024,
+      "ratio": "3:4",
+      "purpose": "experiment card four",
+      "recipe": "Portrait experiment plate centered on critique, evaluation, signal, or measurement.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "lab-5",
+      "file": "lab-5.png",
+      "width": 768,
+      "height": 1024,
+      "ratio": "3:4",
+      "purpose": "experiment card five",
+      "recipe": "Portrait experiment plate centered on systems, sandboxing, simulation, or future state.",
+      "required": true,
+      "rekey_on_brand_change": false
+    },
+    {
+      "id": "work-1",
+      "file": "work-1.png",
+      "width": 768,
+      "height": 1024,
+      "ratio": "3:4",
+      "purpose": "featured work card one",
+      "recipe": "Portrait case-study plate that visualizes one concrete output from the brand. It should feel authored, not stock.",
+      "required": true,
+      "rekey_on_brand_change": true
+    },
+    {
+      "id": "work-2",
+      "file": "work-2.png",
+      "width": 768,
+      "height": 1024,
+      "ratio": "3:4",
+      "purpose": "featured work card two",
+      "recipe": "Portrait case-study plate that contrasts work-1 while staying inside the same design system.",
+      "required": true,
+      "rekey_on_brand_change": true
+    },
+    {
+      "id": "testimonial",
+      "file": "testimonial.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": "1:1",
+      "purpose": "quote or proof portrait plate",
+      "recipe": "A quiet proof plate with a strong subject and ample space for live quote typography outside the image.",
+      "required": true,
+      "rekey_on_brand_change": true
+    },
+    {
+      "id": "cta",
+      "file": "cta.png",
+      "width": 1024,
+      "height": 1024,
+      "ratio": "1:1",
+      "purpose": "closing call-to-action plate",
+      "recipe": "A final editorial plate that feels conclusive. Use one symbolic threshold, portal, table, device, or object from the design-system language.",
+      "required": true,
+      "rekey_on_brand_change": true
+    }
+  ]
+}
